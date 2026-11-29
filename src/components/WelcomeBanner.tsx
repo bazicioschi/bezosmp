@@ -20,9 +20,12 @@ export function WelcomeBanner() {
   const [currentTip, setCurrentTip] = useState(0);
   const [username, setUsername] = useState<string | null>(null);
 
+  // Dismissing hides the banner only for this visit; it comes back next time.
   useEffect(() => {
-    const dismissed = localStorage.getItem('welcome-banner-dismissed');
-    if (dismissed) setIsVisible(false);
+    try {
+      localStorage.removeItem('welcome-banner-dismissed');
+      if (sessionStorage.getItem('welcome-banner-dismissed')) setIsVisible(false);
+    } catch { /* storage blocked: keep showing */ }
   }, []);
 
   useEffect(() => {
@@ -48,7 +51,7 @@ export function WelcomeBanner() {
   const handleDismiss = () => {
     playClick();
     setIsVisible(false);
-    localStorage.setItem('welcome-banner-dismissed', 'true');
+    try { sessionStorage.setItem('welcome-banner-dismissed', 'true'); } catch { /* storage blocked */ }
   };
 
   if (!isVisible) return null;
