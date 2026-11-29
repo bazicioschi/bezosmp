@@ -3,9 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 export const POST_FILES_BUCKET = 'post-files';
 /** 5 GB, matching the post-files bucket limit. */
 export const MAX_POST_FILE_BYTES = 5 * 1024 * 1024 * 1024;
-// Supabase resumable uploads require 6 MB chunks (the last one may be smaller).
-const CHUNK_SIZE = 6 * 1024 * 1024;
-const MAX_RETRIES = 5;
 
 const RISKY_EXTENSIONS = new Set([
   'exe', 'msi', 'bat', 'cmd', 'com', 'scr', 'ps1', 'vbs', 'js', 'jar',
@@ -45,8 +42,6 @@ export function storageSafeName(name: string) {
 export function postFilesPrefix(userId: string) {
   return `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/${POST_FILES_BUCKET}/${userId}/`;
 }
-
-const b64 = (value: string) => btoa(unescape(encodeURIComponent(value)));
 
 async function accessToken() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -89,8 +84,8 @@ function responseError(xhr: XMLHttpRequest) {
 }
 
 /**
- * Uploads a file of up to 5 GB with Supabase's resumable (TUS) endpoint, in 6 MB chunks.
- * Failed chunks are retried from the last offset the server confirmed.
+ * Uploads a file of up to 5 GB in one request, the same way post videos are uploaded.
+ * Progress reaches 100 when every byte is sent; the promise resolves once the server has stored it.
  */
 export async function uploadPostFile(
   file: File,
@@ -101,60 +96,17 @@ export async function uploadPostFile(
   if (file.size > MAX_POST_FILE_BYTES) throw new Error('Files must be 5 GB or smaller.');
 
   const path = `${userId}/${Date.now()}-${storageSafeName(file.name)}`;
-  const endpoint = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/upload/resumable`;
-  const apikey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const tus = { 'Tus-Resumable': '1.0.0' };
+  const url = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/${POST_FILES_BUCKET}/${path}`;
 
-  const create = await request('POST', endpoint, {
-    ...tus,
-    apikey,
-    Authorization: `Bearer ${await accessToken()}`,
-    'x-upsert': 'false',
-    'Upload-Length': String(file.size),
-    'Upload-Metadata': [
-      `bucketName ${b64(POST_FILES_BUCKET)}`,
-      `objectName ${b64(path)}`,
-      `contentType ${b64(file.type || 'application/octet-stream')}`,
-      `cacheControl ${b64('3600')}`,
-    ].join(','),
-  }, null, signal);
-  if (create.status !== 201) throw responseError(create);
-  const location = create.getResponseHeader('Location');
-  if (!location) throw new Error('Upload failed: the server did not return an upload address.');
-  const uploadUrl = new URL(location, endpoint).toString();
-
-  let offset = 0;
-  let retries = 0;
   onProgress(0);
-  while (offset < file.size) {
-    const chunk = file.slice(offset, Math.min(offset + CHUNK_SIZE, file.size));
-    try {
-      // Fetch the token per chunk so the session refreshes during long uploads.
-      const token = await accessToken();
-      const res = await request('PATCH', uploadUrl, {
-        ...tus,
-        apikey,
-        Authorization: `Bearer ${token}`,
-        'Upload-Offset': String(offset),
-        'Content-Type': 'application/offset+octet-stream',
-      }, chunk, signal, (loaded) => onProgress(Math.min(99, Math.floor(((offset + loaded) / file.size) * 100))));
-      if (res.status !== 204) throw responseError(res);
-      offset = Number(res.getResponseHeader('Upload-Offset') ?? offset + chunk.size);
-      retries = 0;
-    } catch (err) {
-      if (signal.aborted || (err instanceof DOMException && err.name === 'AbortError')) throw err;
-      if (++retries > MAX_RETRIES) throw err;
-      await new Promise((r) => setTimeout(r, 1000 * retries));
-      // Ask the server how much it has, then continue from there.
-      const head = await request('HEAD', uploadUrl, {
-        ...tus,
-        apikey,
-        Authorization: `Bearer ${await accessToken()}`,
-      }, null, signal).catch(() => null);
-      const confirmed = head?.getResponseHeader('Upload-Offset');
-      if (confirmed !== null && confirmed !== undefined) offset = Number(confirmed);
-    }
-  }
+  const res = await request('POST', url, {
+    apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+    Authorization: `Bearer ${await accessToken()}`,
+    'Content-Type': file.type || 'application/octet-stream',
+    'Cache-Control': 'max-age=3600',
+    'x-upsert': 'false',
+  }, file, signal, (loaded) => onProgress(file.size ? Math.min(100, Math.floor((loaded / file.size) * 100)) : 100));
+  if (res.status < 200 || res.status >= 300) throw responseError(res);
   onProgress(100);
 
   const { data } = supabase.storage.from(POST_FILES_BUCKET).getPublicUrl(path);

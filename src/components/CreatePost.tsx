@@ -778,7 +778,9 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold" title={attachName}>{attachName}</p>
                   <p className="text-xs text-muted-foreground mc-text">
-                    {attachUploading ? `Uploading… ${attachProgress}%` : attachment ? `${formatFileSize(attachment.size)} · ready` : ''}
+                    {attachUploading
+                      ? attachProgress >= 100 ? 'Finishing upload… please wait' : `Uploading… ${attachProgress}%`
+                      : attachment ? `${formatFileSize(attachment.size)} · Ready ✓ press POST` : ''}
                   </p>
                 </div>
                 <Button
@@ -863,10 +865,10 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
               <Button 
                 type="submit" 
                 disabled={loading || uploading || attachUploading || (!content.trim() && imageUrls.length === 0 && !videoUrl && !attachment)} 
-                className="mc-btn-primary px-4 h-9"
+                className="mc-btn-primary px-4 h-9 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Send className="h-4 w-4 mr-2" />
-                <span className="mc-text">POST</span>
+                <span className="mc-text">{attachUploading ? 'UPLOADING…' : 'POST'}</span>
               </Button>
             </div>
           </div>
