@@ -64,6 +64,13 @@
       "when": 1795959590781,
       "tag": "0008_post_file_attachments",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795960655759,
+      "tag": "0009_post_file_attachment_columns",
+      "breakpoints": true
     }
   ]
 }
