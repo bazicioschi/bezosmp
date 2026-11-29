@@ -1,52 +1,56 @@
 import { useState } from 'react';
-import { X, ScrollText, Bug, Shield, Pencil } from 'lucide-react';
+import { X, ScrollText, Bug, Paperclip, Share2, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSoundEffects } from '@/hooks/useSoundEffects';
 
-const PATCH_KEY = 'patch-notes-v1.3.0-dismissed';
+const PATCH_KEY = 'patch-notes-v3.1-dismissed';
 
 const PATCH = {
-  version: '1.3.0',
-  date: 'May 29, 2026',
+  version: '3.1',
+  date: 'November 29, 2026',
   entries: [
     {
-      type: 'fix' as const,
+      icon: Paperclip,
+      label: 'NEW',
+      color: 'text-green-400',
+      text: 'Attach files to posts with the 📎 button: any file type (.exe, .deb, .apk, .ipa, .zip and more), up to 5 GB.',
+    },
+    {
+      icon: Share2,
+      label: 'NEW',
+      color: 'text-green-400',
+      text: 'Videos have a ⋮ menu with Download and Share to user.',
+    },
+    {
+      icon: Video,
+      label: 'NEW',
+      color: 'text-green-400',
+      text: 'Video posts now show their video on profile pages.',
+    },
+    {
       icon: Bug,
       label: 'BUG FIX',
       color: 'text-yellow-400',
-      text: 'Fixed post editing — edited content now updates instantly without needing a page reload.',
+      text: 'New video player for posts and news. If a video can\'t play, an "Open video" link appears.',
     },
     {
-      type: 'fix' as const,
-      icon: Shield,
+      icon: Bug,
       label: 'BUG FIX',
       color: 'text-yellow-400',
-      text: 'AutoMod bans now actually work — users who post inappropriate content are correctly temporarily banned.',
-    },
-    {
-      type: 'feature' as const,
-      icon: Shield,
-      label: 'PROTECTION',
-      color: 'text-green-400',
-      text: 'Bazicioschi (server owner) is now immune to AutoMod bans and cannot be banned via the admin panel.',
-    },
-    {
-      type: 'feature' as const,
-      icon: Pencil,
-      label: 'ADMIN',
-      color: 'text-blue-400',
-      text: 'Moderators can now use all admin panel commands on any user, including Bazicioschi (except ban).',
+      text: 'News posts show correctly again.',
     },
   ],
 };
 
 export function PatchNotes() {
   const { playClick } = useSoundEffects();
-  const [visible, setVisible] = useState(() => !localStorage.getItem(PATCH_KEY));
+  const [visible, setVisible] = useState(() => {
+    try { return !localStorage.getItem(PATCH_KEY); } catch { return true; }
+  });
 
   const dismiss = () => {
     playClick();
-    localStorage.setItem(PATCH_KEY, 'true');
+    try { localStorage.setItem(PATCH_KEY, 'true'); } catch { /* storage blocked */ }
     setVisible(false);
   };
 

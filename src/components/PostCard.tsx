@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Heart, MessageCircle, Trash2, Share, Bookmark, BookmarkCheck, Pencil, X, Check, Ban, Pin, PinOff } from 'lucide-react';
 import { canPinPost } from '@/lib/post-pinning';
 import { PostVideo } from '@/components/PostVideo';
+import { FileAttachment } from '@/components/FileAttachment';
 import { formatDistanceToNow } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -39,6 +40,9 @@ interface PostCardProps {
   content: string;
   imageUrl?: string | null;
   videoUrl?: string | null;
+  fileUrl?: string | null;
+  fileName?: string | null;
+  fileSize?: number | null;
   createdAt: string;
   userId: string;
   username: string;
@@ -61,6 +65,9 @@ export function PostCard({
   content,
   imageUrl,
   videoUrl,
+  fileUrl,
+  fileName,
+  fileSize,
   createdAt,
   userId,
   username,
@@ -644,6 +651,10 @@ export function PostCard({
 
           {videoUrl && (
             <PostVideo src={videoUrl} onShare={() => { playClick(); setShareOpen(true); }} />
+          )}
+
+          {fileUrl && fileName && (
+            <FileAttachment url={fileUrl} name={fileName} size={fileSize} ownerId={userId} />
           )}
 
           {/* Action Buttons */}

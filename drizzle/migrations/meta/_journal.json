@@ -57,6 +57,13 @@
       "when": 1794931365229,
       "tag": "0007_add_author_owned_post_pins",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795959590781,
+      "tag": "0008_post_file_attachments",
+      "breakpoints": true
     }
   ]
 }

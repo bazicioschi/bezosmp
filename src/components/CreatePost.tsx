@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { ImagePlus, Video, X, Send, Upload, UserPlus } from 'lucide-react';
+import { ImagePlus, Video, X, Send, Upload, UserPlus, Paperclip } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@/lib/auth';
@@ -11,6 +11,7 @@ import { MentionInput } from './MentionInput';
 import { useRestrictions } from '@/hooks/useRestrictions';
 import { runPostSwearCheck } from '@/lib/automod';
 import { isImageSizeAllowed } from '@/lib/image-upload';
+import { MAX_POST_FILE_BYTES, POST_FILES_BUCKET, formatFileSize, uploadPostFile } from '@/lib/file-upload';
 
 interface CreatePostProps {
   onPostCreated: () => void;
@@ -54,6 +55,62 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
   const uploadXhrRef = useRef<XMLHttpRequest | null>(null);
+  const attachInputRef = useRef<HTMLInputElement>(null);
+  const attachAbortRef = useRef<AbortController | null>(null);
+  const [attachment, setAttachment] = useState<{ url: string; path: string; name: string; size: number } | null>(null);
+  const [attachName, setAttachName] = useState('');
+  const [attachUploading, setAttachUploading] = useState(false);
+  const [attachProgress, setAttachProgress] = useState(0);
+
+  const handleAttachFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !user) return;
+    if (file.size > MAX_POST_FILE_BYTES) {
+      toast({ title: 'File too big', description: 'Files must be 5 GB or smaller.', variant: 'destructive' });
+      return;
+    }
+    const controller = new AbortController();
+    attachAbortRef.current = controller;
+    setAttachment(null);
+    setAttachName(file.name);
+    setAttachUploading(true);
+    setAttachProgress(0);
+    try {
+      const uploaded = await uploadPostFile(file, user.id, (p) => {
+        if (attachAbortRef.current === controller) setAttachProgress(p);
+      }, controller.signal);
+      if (attachAbortRef.current !== controller) {
+        // Removed while finishing: don't keep an orphaned file in storage.
+        supabase.storage.from(POST_FILES_BUCKET).remove([uploaded.path]);
+        return;
+      }
+      setAttachment(uploaded);
+      toast({ title: 'File uploaded!', description: `${file.name} is ready to post.` });
+    } catch (err) {
+      if (attachAbortRef.current !== controller) return; // replaced or cancelled
+      setAttachName('');
+      if (!controller.signal.aborted) {
+        toast({ title: 'File upload failed', description: err instanceof Error ? err.message : 'Please try again.', variant: 'destructive' });
+      }
+    } finally {
+      if (attachAbortRef.current === controller) {
+        attachAbortRef.current = null;
+        setAttachUploading(false);
+      }
+    }
+  };
+
+  const clearAttachment = () => {
+    // Uploaded but not posted yet: delete it so it doesn't use storage space.
+    if (attachment) supabase.storage.from(POST_FILES_BUCKET).remove([attachment.path]);
+    attachAbortRef.current?.abort();
+    attachAbortRef.current = null;
+    setAttachment(null);
+    setAttachName('');
+    setAttachUploading(false);
+    setAttachProgress(0);
+  };
 
   // Fetch autocomplete suggestions for invite username
   useEffect(() => {
@@ -302,7 +359,8 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || loading) return;
-    const hasMedia = imageUrls.length > 0 || !!videoUrl;
+    if (attachUploading) return;
+    const hasMedia = imageUrls.length > 0 || !!videoUrl || !!attachment;
     if (!content.trim() && !hasMedia) return;
 
     setLoading(true);
@@ -336,6 +394,9 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
       content: content.trim(),
       image_url: imageUrls.length > 0 ? (imageUrls.length === 1 ? imageUrls[0] : JSON.stringify(imageUrls)) : null,
       video_url: videoUrl || null,
+      file_url: attachment?.url ?? null,
+      file_name: attachment?.name ?? null,
+      file_size: attachment?.size ?? null,
     }).select('id').single();
 
     if (!error) {
@@ -371,6 +432,8 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
       setImagePreviews([]);
       setVideoUrl('');
       setVideoPreview('');
+      setAttachment(null);
+      setAttachName('');
       setInviteUsername('');
       setInviteSubject('');
       setInvitees([]);
@@ -709,6 +772,31 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
             </div>
           )}
 
+          {attachName && (
+            <div className="mt-3 minecraft-card p-3">
+              <div className="flex items-center gap-3">
+                <Paperclip className="h-5 w-5 shrink-0 text-primary" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold" title={attachName}>{attachName}</p>
+                  <p className="text-xs text-muted-foreground mc-text">
+                    {attachUploading ? `Uploading… ${attachProgress}%` : attachment ? `${formatFileSize(attachment.size)} · ready` : ''}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={attachUploading ? 'Cancel file upload' : 'Remove file'}
+                  className="h-8 w-8 shrink-0 hover:text-destructive"
+                  onClick={clearAttachment}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              {attachUploading && <Progress value={attachProgress} className="mt-2 h-2" />}
+            </div>
+          )}
+
           <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">
             <div className="flex items-center gap-1">
               <input
@@ -727,6 +815,13 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
                 onChange={handleVideoUpload}
                 className="hidden"
                 id="post-video-upload"
+              />
+              <input
+                ref={attachInputRef}
+                type="file"
+                onChange={handleAttachFile}
+                className="hidden"
+                id="post-file-upload"
               />
               <Button
                 type="button"
@@ -748,6 +843,18 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
               >
                 <Video className="h-5 w-5" />
               </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                title="Attach a file (any type, up to 5 GB)"
+                aria-label="Attach a file"
+                className="h-9 w-9 text-primary hover:bg-primary/10 mc-slot hover:mc-slot-active"
+                onClick={() => attachInputRef.current?.click()}
+                disabled={attachUploading}
+              >
+                <Paperclip className="h-5 w-5" />
+              </Button>
             </div>
 
             <div className="flex items-center gap-3">
@@ -756,7 +863,7 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
               </span>
               <Button 
                 type="submit" 
-                disabled={loading || uploading || (!content.trim() && imageUrls.length === 0 && !videoUrl)} 
+                disabled={loading || uploading || attachUploading || (!content.trim() && imageUrls.length === 0 && !videoUrl && !attachment)} 
                 className="mc-btn-primary px-4 h-9"
               >
                 <Send className="h-4 w-4 mr-2" />

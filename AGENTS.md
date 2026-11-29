@@ -17,3 +17,4 @@
 - Mount date-gated celebration decorations once at the app root and keep their palette in global semantic CSS tokens so all themes share the seasonal layer.
 - Enforce exclusive collectible recipients in database constraints and revoke badges through a founder-only atomic RPC that also removes matching legacy verification, preventing fallback resurrection.
 - Username sign-in ignores surrounding whitespace and capitalization, escapes search wildcards, and rejects ambiguous matches; missing usernames are expected lookup results, not function failures.
+- Store post attachments in the public `post-files` bucket (5 GB limit, any file type) through 6 MB resumable uploads into the author's own folder; render only files under the author's folder and warn before installers or programs.
