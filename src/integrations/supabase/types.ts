@@ -396,9 +396,6 @@ export type Database = {
           co_author_id: string | null
           content: string
           created_at: string
-          file_name: string | null
-          file_size: number | null
-          file_url: string | null
           id: string
           image_url: string | null
           likes_count_override: number | null
@@ -412,9 +409,6 @@ export type Database = {
           co_author_id?: string | null
           content: string
           created_at?: string
-          file_name?: string | null
-          file_size?: number | null
-          file_url?: string | null
           id?: string
           image_url?: string | null
           likes_count_override?: number | null
@@ -428,9 +422,6 @@ export type Database = {
           co_author_id?: string | null
           content?: string
           created_at?: string
-          file_name?: string | null
-          file_size?: number | null
-          file_url?: string | null
           id?: string
           image_url?: string | null
           likes_count_override?: number | null
