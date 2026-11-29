@@ -394,9 +394,8 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
       content: content.trim(),
       image_url: imageUrls.length > 0 ? (imageUrls.length === 1 ? imageUrls[0] : JSON.stringify(imageUrls)) : null,
       video_url: videoUrl || null,
-      file_url: attachment?.url ?? null,
-      file_name: attachment?.name ?? null,
-      file_size: attachment?.size ?? null,
+      // Only send file columns when a file is attached, so normal posts never depend on them.
+      ...(attachment ? { file_url: attachment.url, file_name: attachment.name, file_size: attachment.size } : {}),
     }).select('id').single();
 
     if (!error) {
