@@ -68,10 +68,26 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
     image-rendering: auto;
+    /* Nothing may make the page wider than the phone screen (clip keeps sticky headers working). */
+    overflow-x: clip;
+  }
+
+  /* Phones zoom in on text boxes under 16px and stay zoomed; keep them at 16px on small screens. */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
   }
 
   /* BaziMazi body background */

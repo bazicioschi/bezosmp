@@ -566,9 +566,9 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="px-4 py-4 border-b-2 border-border">
-      <div className="flex gap-3">
-        <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full">
+    <form onSubmit={handleSubmit} className="px-3 sm:px-4 py-3 sm:py-4 border-b-2 border-border">
+      <div className="flex gap-2 sm:gap-3">
+        <div className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full">
           <Avatar className="h-full w-full rounded-full">
             <AvatarImage src={profile?.avatar_url || undefined} className="h-full w-full object-cover" style={{ imageRendering: 'pixelated' }} />
             <AvatarFallback className="bg-secondary text-primary mc-text text-lg rounded-full">
@@ -577,12 +577,12 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
           </Avatar>
         </div>
 
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           <MentionInput
             value={content}
             onChange={setContent}
             placeholder="What's happening on the server? Use @username to mention"
-            className="min-h-[80px] bg-transparent border-0 resize-none text-lg placeholder:text-muted-foreground focus-visible:ring-0 p-0 mc-text"
+            className="min-h-[64px] sm:min-h-[80px] bg-transparent border-0 resize-none text-base sm:text-lg placeholder:text-muted-foreground focus-visible:ring-0 p-0 mc-text"
           />
 
           <div className="mt-3">

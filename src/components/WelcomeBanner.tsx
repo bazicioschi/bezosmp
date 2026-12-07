@@ -57,16 +57,16 @@ export function WelcomeBanner() {
   if (!isVisible) return null;
 
   return (
-    <div className="minecraft-card p-4 mb-4 relative overflow-hidden">
+    <div className="minecraft-card p-3 sm:p-4 mb-3 sm:mb-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-primary/10 animate-pulse" />
       
       <div className="relative flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="mc-slot h-10 w-10 flex items-center justify-center animate-bounce">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="mc-slot h-8 w-8 sm:h-10 sm:w-10 shrink-0 flex items-center justify-center animate-bounce">
             <Sparkles className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h3 className="mc-text text-lg text-foreground glow-text">
+            <h3 className="mc-text text-base sm:text-lg text-foreground glow-text break-words">
               {user ? `WELCOME BACK, ${(username || 'PLAYER').toUpperCase()}!` : 'WELCOME TO BEZOSMP!'}
             </h3>
           </div>

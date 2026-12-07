@@ -50,7 +50,7 @@ export function AchievementToast({
         isVisible && !isLeaving ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"
       )}
     >
-      <div className="minecraft-card minecraft-card-shine p-4 min-w-[300px] max-w-[400px]">
+      <div className="minecraft-card minecraft-card-shine p-4 w-[calc(100vw-2rem)] sm:w-auto sm:min-w-[300px] max-w-[400px]">
         <div className="h-1 bg-primary redstone-glow mb-3 -mt-4 -mx-4 animate-pulse" />
         
         <div className="flex items-start gap-3">

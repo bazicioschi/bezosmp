@@ -360,12 +360,12 @@ export function PostCard({
   };
 
   return (
-    <article className="px-4 py-3 border-b-2 border-border hover:bg-secondary/20 transition-colors">
+    <article className="px-3 sm:px-4 py-3 border-b-2 border-border hover:bg-secondary/20 transition-colors">
       {isPinned && <div className="mb-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Pin className="h-3.5 w-3.5" />Pinned</div>}
-      <div className="flex gap-3">
+      <div className="flex gap-2 sm:gap-3">
         {/* Full-frame circular author picture */}
         <div 
-          className="h-11 w-11 p-0 overflow-hidden !rounded-full cursor-pointer shrink-0"
+          className="h-9 w-9 sm:h-11 sm:w-11 p-0 overflow-hidden !rounded-full cursor-pointer shrink-0"
           onClick={handleProfileClick}
         >
           <Avatar className="h-full w-full !rounded-full">
@@ -379,7 +379,7 @@ export function PostCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span 
-              className="font-semibold text-foreground cursor-pointer hover:text-primary transition-colors mc-text text-lg inline-flex items-center gap-1"
+              className="font-semibold text-foreground cursor-pointer hover:text-primary transition-colors mc-text text-base sm:text-lg inline-flex items-center gap-1 min-w-0 break-all"
               onClick={handleProfileClick}
             >
               {username}

@@ -31,19 +31,19 @@ export default function Index() {
         </aside>
 
         {/* Main Feed */}
-        <div className="flex-1 border-x-2 border-border min-h-screen max-w-[600px]">
+        <div className="flex-1 min-w-0 w-full border-x-0 sm:border-x-2 border-border min-h-screen max-w-[600px]">
           {/* Tab Navigation */}
           <div className="sticky top-14 z-40 bg-card/95 backdrop-blur-sm border-b-2 border-border">
             <div className="flex">
               <button
                 onClick={() => setActiveTab('feed')}
-                className={`flex-1 py-3 text-center transition-colors relative ${
+                className={`flex-1 py-2 sm:py-3 text-center transition-colors relative ${
                   activeTab === 'feed' 
                     ? 'bg-secondary/50' 
                     : 'hover:bg-secondary/30'
                 }`}
               >
-                <span className="mc-text text-lg tracking-wider">
+                <span className="mc-text text-base sm:text-lg tracking-wider">
                   {activeTab === 'feed' ? '> POSTS <' : 'POSTS'}
                 </span>
                 {activeTab === 'feed' && (
@@ -52,13 +52,13 @@ export default function Index() {
               </button>
               <button
                 onClick={() => setActiveTab('news')}
-                className={`flex-1 py-3 text-center transition-colors relative ${
+                className={`flex-1 py-2 sm:py-3 text-center transition-colors relative ${
                   activeTab === 'news' 
                     ? 'bg-secondary/50' 
                     : 'hover:bg-secondary/30'
                 }`}
               >
-                <span className="mc-text text-lg tracking-wider">
+                <span className="mc-text text-base sm:text-lg tracking-wider">
                   {activeTab === 'news' ? '> NEWS <' : 'NEWS'}
                 </span>
                 {activeTab === 'news' && (
@@ -67,7 +67,7 @@ export default function Index() {
               </button>
               <button
                 onClick={() => setActiveTab('weather')}
-                className={`flex-1 py-3 text-center transition-colors relative ${
+                className={`flex-1 py-2 sm:py-3 text-center transition-colors relative ${
                   activeTab === 'weather' 
                     ? 'bg-secondary/50' 
                     : 'hover:bg-secondary/30'
@@ -84,7 +84,7 @@ export default function Index() {
           </div>
 
           {/* Welcome Banner */}
-          <div className="p-4 pb-0">
+          <div className="p-3 sm:p-4 pb-0 sm:pb-0">
             <WelcomeBanner />
           </div>
 

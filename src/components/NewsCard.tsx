@@ -120,11 +120,11 @@ export function NewsCard({
   };
 
   return (
-    <article className="px-4 py-3 border-b-2 border-border hover:bg-secondary/20 transition-colors">
+    <article className="px-3 sm:px-4 py-3 border-b-2 border-border hover:bg-secondary/20 transition-colors">
       <div className="flex gap-3">
         {/* Minecraft-style avatar */}
         <div 
-          className="mc-slot h-11 w-11 p-0.5 cursor-pointer hover:mc-slot-active transition-all shrink-0"
+          className="mc-slot h-9 w-9 sm:h-11 sm:w-11 p-0.5 cursor-pointer hover:mc-slot-active transition-all shrink-0"
           onClick={handleProfileClick}
         >
           <Avatar className="h-full w-full rounded-none">
@@ -138,7 +138,7 @@ export function NewsCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span 
-              className="font-semibold text-foreground cursor-pointer hover:text-primary transition-colors mc-text text-lg"
+              className="font-semibold text-foreground cursor-pointer hover:text-primary transition-colors mc-text text-base sm:text-lg"
               onClick={handleProfileClick}
             >
               {username}
@@ -283,7 +283,7 @@ export function NewsCard({
             </div>
           ) : (
             <>
-              <h3 className="mc-text text-xl text-foreground glow-text mb-2 break-words">{title}</h3>
+              <h3 className="mc-text text-lg sm:text-xl text-foreground glow-text mb-2 break-words">{title}</h3>
               <p className="text-foreground/90 whitespace-pre-wrap leading-relaxed break-words">{content}</p>
             </>
           )}
