@@ -252,57 +252,62 @@ export default function Profile() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="max-w-2xl mx-auto">
+      <main className="w-full min-w-0 max-w-2xl mx-auto [overflow-wrap:anywhere]">
         {/* Banner */}
-        <div className="profile-banner relative h-48 bg-secondary/50 group">
+        <div className="profile-banner relative h-36 sm:h-48 bg-secondary/50 group">
           {profile?.banner_url ? (
             <img src={profile.banner_url} alt="Banner" className="w-full h-full object-cover" />
           ) : (
             <div className="profile-banner-placeholder w-full h-full bg-gradient-to-r from-primary/20 to-primary/5" />
           )}
-          <button
+          <Button
+            variant="ghost"
+            aria-label="Change banner"
             onClick={() => bannerInputRef.current?.click()}
             disabled={uploadingBanner}
-            className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+            className="absolute inset-0 h-full w-full rounded-none flex items-center justify-center bg-background/40 text-foreground opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
           >
             {uploadingBanner ? (
-              <Loader2 className="h-8 w-8 animate-spin text-white" />
+              <Loader2 className="h-8 w-8 animate-spin" />
             ) : (
-              <div className="flex flex-col items-center gap-1 text-white">
+              <div className="flex flex-col items-center gap-1">
                 <ImagePlus className="h-8 w-8" />
                 <span className="mc-text text-xs">CHANGE BANNER</span>
               </div>
             )}
-          </button>
+          </Button>
           <input ref={bannerInputRef} type="file" accept="image/*" onChange={handleBannerUpload} className="hidden" />
 
           {/* Avatar overlapping banner */}
-          <div className="absolute -bottom-16 left-4">
+          <div className="absolute -bottom-12 sm:-bottom-16 left-4">
             <div className="relative group/avatar">
-              <Avatar className="h-32 w-32 border-4 border-background">
+              <Avatar className="h-24 w-24 sm:h-32 sm:w-32 border-4 border-background">
                 <AvatarImage src={profile?.avatar_url || undefined} />
                 <AvatarFallback className="bg-primary/20 text-primary font-display text-3xl">
                   {profile?.username?.slice(0, 2).toUpperCase() || <User className="h-12 w-12" />}
                 </AvatarFallback>
               </Avatar>
-              <button
+              <Button
+                variant="secondary"
+                size="icon"
+                aria-label="Change profile picture"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploading}
-                className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-full opacity-0 group-hover/avatar:opacity-100 transition-opacity cursor-pointer"
+                className="absolute bottom-0 right-0 h-9 w-9 rounded-full border-2 border-background opacity-100 sm:inset-0 sm:h-full sm:w-full sm:bg-background/60 sm:opacity-0 sm:group-hover/avatar:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
               >
                 {uploading ? (
-                  <Loader2 className="h-6 w-6 animate-spin text-white" />
+                  <Loader2 className="h-6 w-6 animate-spin" />
                 ) : (
-                  <Camera className="h-6 w-6 text-white" />
+                  <Camera className="h-6 w-6" />
                 )}
-              </button>
+              </Button>
               <input ref={fileInputRef} type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
             </div>
           </div>
         </div>
 
         {/* Profile info */}
-        <div className={`pt-20 px-4 pb-8 rounded-t-lg min-h-screen ${theme === 'ghast' ? 'bg-gray-300' : (theme === 'pizza' || theme === 'dark') ? 'bg-black' : theme === 'buzzy' ? 'bg-white' : theme === 'bazimazi' ? 'bg-white' : 'bg-white'}`}>
+        <div className="min-w-0 pt-16 sm:pt-20 px-4 pb-8 min-h-screen bg-background">
           <div className="mb-6">
             <h1 className="font-display text-2xl font-bold text-foreground">{profile?.username}</h1>
             <p className="text-muted-foreground text-sm">{user?.email}</p>
@@ -344,8 +349,8 @@ export default function Profile() {
             </Button>
 
             {/* Public / Private toggle */}
-            <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-secondary/30">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border bg-secondary/30">
+              <div className="flex min-w-0 items-center gap-3 [&>svg]:shrink-0">
                 {profile?.is_private ? (
                   <Lock className="h-5 w-5 text-primary" />
                 ) : (
@@ -363,7 +368,7 @@ export default function Profile() {
                 role="switch"
                 aria-checked={profile?.is_private}
                 onClick={() => setProfile(p => p ? { ...p, is_private: !p.is_private } : null)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+                className={`relative inline-flex shrink-0 h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
                   profile?.is_private ? 'bg-primary' : 'bg-muted'
                 }`}
               >
@@ -407,7 +412,7 @@ export default function Profile() {
                           <AvatarImage src={u.avatar_url || undefined} />
                           <AvatarFallback className="text-xs">{u.username.slice(0, 2).toUpperCase()}</AvatarFallback>
                         </Avatar>
-                        <span className="text-sm">{u.username}</span>
+                        <span className="min-w-0 text-sm">{u.username}</span>
                         {allowedViewers.some(v => v.user_id === u.user_id) && (
                           <span className="ml-auto text-xs text-muted-foreground">Added</span>
                         )}
@@ -426,7 +431,7 @@ export default function Profile() {
                         <AvatarImage src={v.avatar_url || undefined} />
                         <AvatarFallback className="text-xs">{v.username.slice(0, 2).toUpperCase()}</AvatarFallback>
                       </Avatar>
-                      <span className="text-sm flex-1">{v.username}</span>
+                      <span className="min-w-0 text-sm flex-1">{v.username}</span>
                       <button
                         type="button"
                         onClick={() => removeAllowedViewer(v.user_id)}
@@ -472,7 +477,7 @@ export default function Profile() {
                           <AvatarImage src={u.avatar_url || undefined} />
                           <AvatarFallback className="text-xs">{u.username.slice(0, 2).toUpperCase()}</AvatarFallback>
                         </Avatar>
-                        <span className="text-sm">{u.username}</span>
+                        <span className="min-w-0 text-sm">{u.username}</span>
                         {linkedAccounts.some(a => a.user_id === u.user_id) && (
                           <span className="ml-auto text-xs text-muted-foreground">Added</span>
                         )}
@@ -491,7 +496,7 @@ export default function Profile() {
                         <AvatarImage src={a.avatar_url || undefined} />
                         <AvatarFallback className="text-xs">{a.username.slice(0, 2).toUpperCase()}</AvatarFallback>
                       </Avatar>
-                      <span className="text-sm flex-1">{a.username}</span>
+                      <span className="min-w-0 text-sm flex-1">{a.username}</span>
                       <button
                         type="button"
                         onClick={() => removeLinkedAccount(a.user_id)}
@@ -514,11 +519,12 @@ export default function Profile() {
                   <p className="text-xs text-muted-foreground">Show your social accounts on your profile</p>
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <select
                   value={newSocialPlatform}
                   onChange={e => setNewSocialPlatform(e.target.value as SocialLink['platform'])}
-                  className="text-sm rounded-md border border-border bg-background px-2 py-1.5 text-foreground"
+                  aria-label="Social platform"
+                  className="min-w-0 h-10 text-sm rounded-md border border-border bg-background px-2 py-1.5 text-foreground"
                 >
                   <option value="youtube">YouTube</option>
                   <option value="tiktok">TikTok</option>
@@ -535,7 +541,7 @@ export default function Profile() {
                   placeholder="Paste your URL..."
                   value={newSocialUrl}
                   onChange={e => setNewSocialUrl(e.target.value)}
-                  className="flex-1 bg-background border-border text-sm"
+                  className="min-w-0 sm:flex-1 bg-background border-border text-sm"
                 />
                 <Button
                   type="button"
@@ -560,7 +566,7 @@ export default function Profile() {
                   {socialLinks.map((s, i) => (
                     <div key={i} className="flex items-center gap-2 px-2 py-1.5 rounded bg-background/50">
                       <span className="text-xs font-bold uppercase text-primary w-16 shrink-0">{s.platform}</span>
-                      <span className="text-xs text-muted-foreground flex-1 truncate">{s.url}</span>
+                      <span className="min-w-0 text-xs text-muted-foreground flex-1 break-all">{s.url}</span>
                       <button
                         type="button"
                         onClick={() => setSocialLinks(prev => prev.filter((_, idx) => idx !== i))}
@@ -581,7 +587,7 @@ export default function Profile() {
             <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
               <DialogTrigger asChild>
                 <Button variant="outline" className={`w-full border-destructive hover:bg-destructive/10 ${theme === 'bazimazi' ? 'text-black' : 'text-destructive'}`} size="lg">
-                  <Trash2 className="h-4 w-4 mr-2 text-black" />
+                  <Trash2 className="h-4 w-4 mr-2 text-destructive" />
                   Delete Account
                 </Button>
               </DialogTrigger>
@@ -693,14 +699,14 @@ function ChangeEmailSection({ currentEmail }: { currentEmail: string }) {
       <p className="text-xs text-muted-foreground">Current: {currentEmail || '—'}</p>
       {step === 'email' ? (
         <>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <Input
               id="new-email"
               type="email"
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               placeholder="new@email.com"
-              className="bg-secondary/50 border-border flex-1"
+              className="bg-secondary/50 border-border min-w-0 sm:flex-1"
             />
             <Button onClick={handleSendCode} disabled={submitting || !newEmail || newEmail === currentEmail}>
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Send Code'}
@@ -713,7 +719,7 @@ function ChangeEmailSection({ currentEmail }: { currentEmail: string }) {
       ) : (
         <>
           <p className="text-xs text-muted-foreground">Code sent to <strong>{newEmail}</strong>.</p>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <Input
               id="otp-code"
               type="text"
@@ -722,7 +728,7 @@ function ChangeEmailSection({ currentEmail }: { currentEmail: string }) {
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
               placeholder="123456"
-              className="bg-secondary/50 border-border flex-1 tracking-widest"
+              className="bg-secondary/50 border-border min-w-0 sm:flex-1 tracking-widest"
             />
             <Button onClick={handleVerifyCode} disabled={submitting || otp.length < 6}>
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Verify'}

@@ -257,20 +257,20 @@ export default function UserProfile() {
     <div className={`min-h-screen ${getProfileBgClass()}`}>
       <Header />
       
-      <main className="max-w-2xl mx-auto">
+      <main className="w-full min-w-0 max-w-2xl mx-auto [overflow-wrap:anywhere]">
         {/* Back button */}
         <div className="sticky top-14 z-30 bg-background/80 backdrop-blur-sm border-b border-border px-4 py-2 flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="h-8 w-8">
+          <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="h-8 w-8 shrink-0" aria-label="Back">
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display text-lg font-bold text-foreground leading-tight">{profile.username}</h2>
             <p className="text-xs text-muted-foreground">{posts.length} posts</p>
           </div>
         </div>
 
         {/* Banner */}
-        <div className="profile-banner relative h-48 bg-secondary/50">
+        <div className="profile-banner relative h-36 sm:h-48 bg-secondary/50">
           {profile.banner_url ? (
             <img src={profile.banner_url} alt="Banner" className="w-full h-full object-cover" />
           ) : (
@@ -278,9 +278,9 @@ export default function UserProfile() {
           )}
 
           {/* Avatar */}
-          <div className="absolute -bottom-16 left-4">
+          <div className="absolute -bottom-12 sm:-bottom-16 left-4 max-w-[calc(100%-2rem)]">
             <div className="relative inline-flex items-end gap-2">
-              <Avatar className={`h-32 w-32 border-4 border-background ${
+              <Avatar className={`h-24 w-24 sm:h-32 sm:w-32 shrink-0 border-4 border-background ${
                 isProfileOwner
                   ? 'profile-shiny profile-shiny-border'
                   : isProfileAdmin
@@ -315,7 +315,7 @@ export default function UserProfile() {
         </div>
 
         {/* Action buttons */}
-        <div className="flex justify-end gap-2 px-4 pt-3">
+        <div className="flex flex-wrap justify-end gap-2 px-4 pt-16 sm:pt-3 [&>button]:shrink-0">
           {!isOwnProfile && user && (
             <>
               <Button
@@ -327,15 +327,15 @@ export default function UserProfile() {
                 <MessageCircle className="h-4 w-4" />
                 Chat
               </Button>
-              <InviteCollabDialog inviteeId={userId!} inviteeUsername={profile.username} />
+              <InviteCollabDialog inviteeId={profile.user_id} inviteeUsername={profile.username} />
               <Button
-                onClick={() => { playPop(); toggleFollow(userId!); fetchCounts(); }}
-                variant={isFollowing(userId!) ? "outline" : "default"}
+                onClick={() => { playPop(); toggleFollow(profile.user_id); fetchCounts(); }}
+                variant={isFollowing(profile.user_id) ? "outline" : "default"}
                 size="sm"
-                className={`rounded-full font-display gap-1.5 ${isFollowing(userId!) ? 'mc-btn' : 'mc-btn-primary'}`}
+                className={`rounded-full font-display gap-1.5 ${isFollowing(profile.user_id) ? 'mc-btn' : 'mc-btn-primary'}`}
               >
                 <UserPlus className="h-4 w-4" />
-                {isFollowing(userId!) ? 'Following' : 'Follow'}
+                {isFollowing(profile.user_id) ? 'Following' : 'Follow'}
               </Button>
             </>
           )}
@@ -353,9 +353,9 @@ export default function UserProfile() {
         </div>
 
         {/* Profile info */}
-        <div className="px-4 pt-12 pb-4">
-          <h1 className={`font-display text-xl font-bold flex items-center gap-2 ${theme === 'bazimazi' ? 'text-black' : 'text-white'}`}>
-            {profile.username}
+        <div className="min-w-0 px-4 pt-4 sm:pt-12 pb-4">
+          <h1 className="font-display text-xl font-bold flex flex-wrap items-center gap-2 text-foreground">
+            <span className="min-w-0">{profile.username}</span>
             <VerifiedBadge userId={profile.user_id} className="[&>svg]:h-5 [&>svg]:w-5" />
           </h1>
           
@@ -401,8 +401,8 @@ export default function UserProfile() {
           )}
 
 
-          <div className={`flex items-center gap-1 mt-2 ${theme === 'bazimazi' ? 'text-black' : 'text-white'}`}>
-            <CalendarDays className="h-4 w-4" />
+          <div className="flex items-center gap-1 mt-2 text-foreground">
+            <CalendarDays className="h-4 w-4 shrink-0" />
             <span className="text-sm">Joined {formatDate(profile.created_at)}</span>
           </div>
 
@@ -435,7 +435,7 @@ export default function UserProfile() {
                 <button
                   key={a.user_id}
                   onClick={() => navigate(`/user/${a.user_id}`)}
-                  className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-secondary/60 hover:bg-secondary transition-colors"
+                  className="flex min-w-0 max-w-full items-center gap-1.5 px-2 py-1 rounded-full bg-secondary/60 hover:bg-secondary transition-colors"
                 >
                   <Avatar className="h-4 w-4">
                     <AvatarImage src={a.avatar_url || undefined} style={{ imageRendering: 'pixelated' }} />
@@ -457,7 +457,7 @@ export default function UserProfile() {
                   href={/^https?:\/\//i.test(s.url) ? s.url : `https://${s.url}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/60 hover:bg-secondary border border-border hover:border-primary/50 transition-colors text-xs text-foreground capitalize"
+                  className="flex min-w-0 max-w-full items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/60 hover:bg-secondary border border-border hover:border-primary/50 transition-colors text-xs text-foreground capitalize"
                 >
                   <SocialIcon platform={s.platform} />
                   {s.platform === 'other' ? s.url.replace(/^https?:\/\//, '').split('/')[0] : s.platform}
@@ -466,7 +466,7 @@ export default function UserProfile() {
             </div>
           )}
 
-          <div className="flex gap-4 mt-3">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3">
             <button
               onClick={() => { if (!isPrivate || isOwnProfile) openFollowsPanel('following'); }}
               className={`text-sm text-left ${!isPrivate || isOwnProfile ? 'hover:underline' : 'cursor-default opacity-50'}`}
@@ -507,7 +507,7 @@ export default function UserProfile() {
                         <AvatarImage src={u.avatar_url || undefined} style={{ imageRendering: 'pixelated' }} />
                         <AvatarFallback className="bg-primary/20 text-primary text-xs mc-text">{u.username.slice(0,2).toUpperCase()}</AvatarFallback>
                       </Avatar>
-                      <span className="font-display text-sm font-medium text-foreground">@{u.username}</span>
+                      <span className="min-w-0 [overflow-wrap:anywhere] font-display text-sm font-medium text-foreground">@{u.username}</span>
                     </button>
                   ))}
                 </div>

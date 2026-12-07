@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Reserve mobile profile avatar space before actions and use wrapping or stacked profile controls so narrow screens never rely on desktop overlap or hover-only editing.
+
 - Store post pin state on posts, guard changes with an author-only database trigger, and sort pins first only on profiles so the main feed remains chronological.
 
 - Submit and review verification requests through atomic database RPCs; trusted follower counts gate eligibility, only the founder owner can decide, and request approvals award default badges without changing active choices.

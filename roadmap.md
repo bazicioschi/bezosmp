@@ -10,3 +10,4 @@
 - [x] Update anniversary badge description and test eligibility rules.
 - [ ] Verify signed-in request and founder review end-to-end; blocked by unavailable authenticated preview account.
 - [ ] Add owner-only post pinning and pinned-first profile ordering; test pin/unpin persistence.
+- [x] Make public profiles and profile customization fit phone screens without overlapping; verified signed-in at 320, 375, 430 and 1280px.
