@@ -307,7 +307,7 @@ export default function Profile() {
         </div>
 
         {/* Profile info */}
-        <div className="min-w-0 pt-16 sm:pt-20 px-4 pb-8 min-h-screen bg-background">
+        <div className="min-w-0 pt-16 sm:pt-20 px-4 pb-8 min-h-screen bg-card">
           <div className="mb-6">
             <h1 className="font-display text-2xl font-bold text-foreground">{profile?.username}</h1>
             <p className="text-muted-foreground text-sm">{user?.email}</p>
