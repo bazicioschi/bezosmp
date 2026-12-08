@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Globe, Moon, Settings, Volume2, VolumeX } from 'lucide-react';
+import { Globe, Settings, Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
 import { useSoundEffects } from '@/hooks/useSoundEffects';
-import { THEME_NAME } from '@/lib/theme';
 
 export function SettingsButton() {
   const [open, setOpen] = useState(false);
@@ -74,16 +73,6 @@ export function SettingsButton() {
               <p className="text-xs text-muted-foreground">
                 Follows your device language ({(typeof navigator !== 'undefined' && navigator.language) || 'en'})
               </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 border-t-2 border-border pt-3">
-            <div className="mc-slot h-9 w-9 shrink-0 flex items-center justify-center">
-              <Moon className="h-4 w-4 text-primary" />
-            </div>
-            <div>
-              <p className="mc-text text-sm text-foreground">THEME</p>
-              <p className="text-xs text-muted-foreground">{THEME_NAME}</p>
             </div>
           </div>
 
