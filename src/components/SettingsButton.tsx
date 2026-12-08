@@ -54,7 +54,7 @@ export function SettingsButton() {
               </div>
               <div>
                 <p className="mc-text text-sm text-foreground">SOUND EFFECTS</p>
-                <p className="text-xs text-muted-foreground">Minecraft-style sounds</p>
+                <p className="text-xs text-muted-foreground">Turn sounds off and on</p>
               </div>
             </div>
             <Switch
