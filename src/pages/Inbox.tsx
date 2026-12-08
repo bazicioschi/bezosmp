@@ -11,7 +11,6 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Header } from '@/components/Header';
 import { useToast } from '@/hooks/use-toast';
-import { useTheme } from '@/hooks/useTheme';
 import { BOT_AVATAR, BOT_NAME } from '@/lib/automod';
 
 interface InboxMessage {
@@ -28,8 +27,6 @@ export default function Inbox() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { theme } = useTheme();
-  const inboxBg = (theme === 'dark' || theme === 'pizza') ? 'bg-black' : 'bg-white';
   const [messages, setMessages] = useState<InboxMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [senderProfiles, setSenderProfiles] = useState<Record<string, { username: string; avatar_url: string | null }>>({});
@@ -305,7 +302,7 @@ export default function Inbox() {
 
   if (authLoading || loading) {
     return (
-      <div className={`min-h-screen ${inboxBg}`}>
+      <div className="min-h-screen bg-background">
         <Header />
         <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
       </div>
@@ -313,7 +310,7 @@ export default function Inbox() {
   }
 
   return (
-    <div className={`min-h-screen ${inboxBg}`}>
+    <div className="min-h-screen bg-background">
       <Header />
       <main className="max-w-2xl mx-auto px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">

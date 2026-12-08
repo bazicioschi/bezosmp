@@ -12,7 +12,6 @@ import { PostCard } from '@/components/PostCard';
 import { InviteCollabDialog } from '@/components/InviteCollabDialog';
 import { useFollows } from '@/hooks/useFollows';
 import { useSoundEffects } from '@/hooks/useSoundEffects';
-import { useTheme } from '@/hooks/useTheme';
 import { useAdmin } from '@/hooks/useAdmin';
 import { parseBioPrivacy, type SocialLink } from '@/lib/utils';
 import { VerifiedBadge } from '@/components/VerifiedBadge';
@@ -67,7 +66,6 @@ export default function UserProfile() {
   const { user } = useAuth();
   const { isFollowing, toggleFollow } = useFollows();
   const { playPop } = useSoundEffects();
-  const { theme } = useTheme();
   const { canModerate } = useAdmin();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
@@ -241,20 +239,8 @@ export default function UserProfile() {
   const isOwnProfile = user?.id === userId;
   const isPrivate = !viewerAllowed;
 
-  const getProfileBgClass = () => {
-    switch (theme) {
-      case 'pizza': return 'bg-black text-white';
-      case 'cato': return 'bg-white text-black';
-      case 'buzzy': return 'bg-yellow-400 text-black';
-      case 'bazimazi': return 'bg-white text-black';
-      case 'ghast': return 'bg-gray-300 text-black';
-      case 'dark': return 'bg-black text-white';
-      default: return 'bg-background text-foreground';
-    }
-  };
-
   return (
-    <div className={`min-h-screen ${getProfileBgClass()}`}>
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
       
       <main className="w-full min-w-0 max-w-2xl mx-auto [overflow-wrap:anywhere]">
@@ -360,7 +346,7 @@ export default function UserProfile() {
           </h1>
           
           {profile.bio && !isPrivate && (
-            <p className={`text-sm mt-2 ${theme === 'bazimazi' ? 'text-black' : 'text-foreground'}`}>{profile.bio}</p>
+            <p className={`text-sm mt-2 text-foreground`}>{profile.bio}</p>
           )}
 
           {profile.username?.toLowerCase().replace(/\s+/g, '') === 'pueioficial' && (
@@ -371,7 +357,7 @@ export default function UserProfile() {
               >
                 puei a stricat filmarea !
               </p>
-              <p className={`text-sm mt-1 ${theme === 'bazimazi' ? 'text-black' : 'text-foreground'}`}>
+              <p className={`text-sm mt-1 text-foreground`}>
                 wanna pueificate your day? visit us at{' '}
                 <a
                   href="https://pueipedia.gleeze.com"
@@ -382,7 +368,7 @@ export default function UserProfile() {
                   pueipedia.gleeze.com
                 </a>
               </p>
-              <p className={`text-sm mt-1 ${theme === 'bazimazi' ? 'text-black' : 'text-foreground'}`}>
+              <p className={`text-sm mt-1 text-foreground`}>
                 play the pueio game !{' '}
                 <a
                   href="https://pueibattle.gleeze.com"
@@ -395,7 +381,7 @@ export default function UserProfile() {
               </p>
               <details className="mt-1 text-sm">
                 <summary className="cursor-pointer text-primary font-semibold hover:underline">puei document</summary>
-                <p className={theme === 'bazimazi' ? 'text-black' : 'text-foreground'}>document of the puei</p>
+                <p className="text-foreground">document of the puei</p>
               </details>
             </>
           )}
@@ -542,13 +528,7 @@ export default function UserProfile() {
         </div>
 
         {/* Posts */}
-        <div className={
-          theme === 'buzzy' || theme === 'bazimazi' || theme === 'cato' || theme === 'light'
-            ? 'bg-white text-black'
-            : theme === 'ghast'
-              ? 'bg-gray-300 text-black'
-              : ''
-        }>
+        <div>
         {posts.length === 0 ? (
           <div className="p-8 text-center">
             <p className="text-muted-foreground">No posts yet</p>

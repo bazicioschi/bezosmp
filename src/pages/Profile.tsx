@@ -11,7 +11,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Header } from '@/components/Header';
 import { BadgeCollection } from '@/components/BadgeCollection';
-import { useTheme } from '@/hooks/useTheme';
 import { parseBioPrivacy, encodeBioPrivacy, type SocialLink } from '@/lib/utils';
 import {
   Dialog,
@@ -41,7 +40,6 @@ export default function Profile() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const { toast } = useToast();
-  const { theme } = useTheme();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -586,7 +584,7 @@ export default function Profile() {
             {/* Delete Account */}
             <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
               <DialogTrigger asChild>
-                <Button variant="outline" className={`w-full border-destructive hover:bg-destructive/10 ${theme === 'bazimazi' ? 'text-black' : 'text-destructive'}`} size="lg">
+                <Button variant="outline" className="w-full border-destructive text-destructive hover:bg-destructive/10" size="lg">
                   <Trash2 className="h-4 w-4 mr-2 text-destructive" />
                   Delete Account
                 </Button>

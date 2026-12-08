@@ -1,7 +1,6 @@
 import { BadgeCheck, Snowflake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useVerifiedColor, type BadgeColor } from '@/hooks/useVerified';
-import { useTheme } from '@/hooks/useTheme';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
@@ -50,18 +49,6 @@ const COLOR_LABELS: Record<string, string> = {
   mint: 'Mint', coral: 'Coral', lavender: 'Lavender', neon: 'Neon Green',
   bronze: 'Bronze', rainbow: 'Rainbow', ladybug: 'Ladybug', rat: 'Rat', party: 'Party · 1 year', winter: 'Winter',
 };
-
-function themeDefaultClass(theme: string): string {
-  switch (theme) {
-    case 'ghast':    return 'text-gray-400 fill-gray-400/20';
-    case 'bazimazi': return 'text-red-300 fill-red-300/20';
-    case 'pizza':    return 'text-[hsl(80_60%_50%)] fill-[hsl(80_60%_50%)]/20';
-    case 'buzzy':    return 'text-yellow-400 fill-yellow-400/20';
-    case 'cato':     return 'text-pink-400 fill-pink-400/20';
-    case 'light':    return 'text-red-600 fill-red-600/20';
-    default:         return 'text-primary fill-primary/20';
-  }
-}
 
 function LadybugIcon({ className }: { className?: string }) {
   const badgePath =
@@ -113,7 +100,6 @@ function RatIcon({ className }: { className?: string }) {
 
 export function VerifiedBadge({ userId, className }: VerifiedBadgeProps) {
   const color = useVerifiedColor(userId);
-  const { theme } = useTheme();
   if (!color) return null;
 
   const isRainbow = color === 'rainbow';
@@ -124,7 +110,7 @@ export function VerifiedBadge({ userId, className }: VerifiedBadgeProps) {
   const isCustom = isRainbow || isLadybug || isRat || isParty || isWinter;
   const colorClass =
     color === 'default' || (!isCustom && !COLOR_CLASSES[color])
-      ? themeDefaultClass(theme)
+      ? 'text-primary fill-primary/20'
       : isCustom
         ? ''
         : COLOR_CLASSES[color];

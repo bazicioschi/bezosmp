@@ -16,7 +16,7 @@
 - Keep legacy verification records compatible and synchronize their awards into collections; centralized `useVerified` resolves the badge across every existing display.
 - Store badge visibility in `user_badge_selections.hidden` and apply it in centralized resolution so hiding never revokes ownership or restores a legacy badge.
 - Award anniversary badges through an app-owned auth lifecycle trigger and restrict manual awards to the authenticated founder with an owner role; clients never confer ownership.
-- Mount date-gated celebration decorations once at the app root and keep their palette in global semantic CSS tokens so all themes share the seasonal layer.
+- Apply the single Minecraft theme, named bezo classic, before rendering; mount date-gated celebration decorations once at the app root with global semantic CSS tokens.
 - Enforce exclusive collectible recipients in database constraints and revoke badges through a founder-only atomic RPC that also removes matching legacy verification, preventing fallback resurrection.
 - Username sign-in ignores surrounding whitespace and capitalization, escapes search wildcards, and rejects ambiguous matches; missing usernames are expected lookup results, not function failures.
 - Store post attachments in the public `post-files` bucket (5 GB limit, any file type) through single-request uploads (the same path as post videos) into the author's own folder; render only files under the author's folder and warn before installers or programs.

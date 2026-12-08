@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useTheme } from '@/hooks/useTheme';
 
 interface Particle {
   id: number;
@@ -12,7 +11,6 @@ interface Particle {
 
 export function MinecraftParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
-  const { isGhast } = useTheme();
 
   useEffect(() => {
     const newParticles: Particle[] = [];
@@ -34,7 +32,7 @@ export function MinecraftParticles() {
       {particles.map((particle) => (
         <div
           key={particle.id}
-          className={`absolute rounded-sm ${isGhast ? 'bg-gray-400/20' : 'bg-primary/10'}`}
+          className="absolute rounded-sm bg-primary/10"
           style={{
             left: `${particle.x}%`,
             top: `${particle.y}%`,
