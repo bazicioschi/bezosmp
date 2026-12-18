@@ -96,18 +96,6 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Right Sidebar */}
-        <aside className="hidden xl:block w-[350px] shrink-0 p-4">
-          <div className="sticky top-20 space-y-4">
-            {/* Fun Fact */}
-            <div className="minecraft-card p-4">
-            <h3 className="mc-text text-lg text-primary mb-2 glow-text">DID YOU KNOW?</h3>
-              <p className="text-sm text-muted-foreground">
-                BezoSMP was created by Bazicioschi and his friend's help Cato. cato-2014 Bazicioschi-2019
-              </p>
-            </div>
-          </div>
-        </aside>
       </main>
 
       <Footer />
