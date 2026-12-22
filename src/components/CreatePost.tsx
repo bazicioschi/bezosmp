@@ -11,6 +11,7 @@ import { MentionInput } from './MentionInput';
 import { useRestrictions } from '@/hooks/useRestrictions';
 import { runPostSwearCheck } from '@/lib/automod';
 import { isImageSizeAllowed } from '@/lib/image-upload';
+import { collaborationMediaFields } from '@/lib/collaboration-media';
 import { MAX_POST_FILE_BYTES, POST_FILES_BUCKET, formatFileSize, uploadPostFile } from '@/lib/file-upload';
 
 interface CreatePostProps {
@@ -445,7 +446,7 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
   };
 
   const sendStandaloneInvite = async () => {
-    if (!user) return;
+    if (!user || loading || uploading || attachUploading) return;
     setLoading(true);
 
     // Collect invitees: chips + any typed (unresolved) username
@@ -478,7 +479,13 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
     for (const invitee of finalInvitees) {
       const { data: collab, error: collabError } = await supabase
         .from('post_collaborations')
-        .insert({ inviter_id: user.id, invitee_id: invitee.user_id, subject, status: 'pending' })
+        .insert({
+          inviter_id: user.id,
+          invitee_id: invitee.user_id,
+          subject,
+          status: 'pending',
+          ...collaborationMediaFields(imageUrls, videoUrl, content),
+        })
         .select()
         .single();
       if (collabError || !collab) continue;
@@ -654,7 +661,7 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
                 <Button
                   type="button"
                   onClick={sendStandaloneInvite}
-                  disabled={(invitees.length === 0 && !inviteUsername.trim()) || loading}
+                  disabled={(invitees.length === 0 && !inviteUsername.trim()) || loading || uploading || attachUploading}
                   className="mc-btn-primary h-10"
                 >
                   <Send className="h-4 w-4 mr-2" />
@@ -683,7 +690,7 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
             )}
             {showInviteTab && (
               <p className="mt-1 text-xs text-muted-foreground mc-text">
-                Tip: "Send invite" notifies the user instantly. Or write a post + invite — they'll be added as collaborator when they accept.
+                "Send invite" includes the pictures, video and caption above. After they accept, publish it from your inbox.
               </p>
             )}
           </div>
