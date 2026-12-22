@@ -1,0 +1,2 @@
+ALTER TABLE public.posts ADD COLUMN IF NOT EXISTS tag text CHECK (tag IS NULL OR tag ~ '^[a-z0-9-]{1,24}$');
+ALTER TABLE public.post_collaborations ADD COLUMN IF NOT EXISTS tag text CHECK (tag IS NULL OR tag ~ '^[a-z0-9-]{1,24}$');

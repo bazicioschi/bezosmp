@@ -316,6 +316,7 @@ export type Database = {
           session_id: string | null
           status: string
           subject: string
+          tag: string | null
           video_url: string | null
         }
         ComputedFields: never
@@ -330,6 +331,7 @@ export type Database = {
           session_id?: string | null
           status?: string
           subject: string
+          tag?: string | null
           video_url?: string | null
         }
         Update: {
@@ -343,6 +345,7 @@ export type Database = {
           session_id?: string | null
           status?: string
           subject?: string
+          tag?: string | null
           video_url?: string | null
         }
         Relationships: [
@@ -415,6 +418,7 @@ export type Database = {
           image_url: string | null
           likes_count_override: number | null
           pinned: boolean
+          tag: string | null
           updated_at: string
           user_id: string
           video_url: string | null
@@ -432,6 +436,7 @@ export type Database = {
           image_url?: string | null
           likes_count_override?: number | null
           pinned?: boolean
+          tag?: string | null
           updated_at?: string
           user_id: string
           video_url?: string | null
@@ -448,6 +453,7 @@ export type Database = {
           image_url?: string | null
           likes_count_override?: number | null
           pinned?: boolean
+          tag?: string | null
           updated_at?: string
           user_id?: string
           video_url?: string | null
