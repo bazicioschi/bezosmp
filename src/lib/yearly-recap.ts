@@ -96,3 +96,49 @@ export function getRecapSeasonYear(now: Date = new Date()): number | null {
   if (month === 0 && day <= 30) return now.getFullYear() - 1;
   return null;
 }
+
+export interface RecapImageRow {
+  user_id: string;
+  image_url: string | null;
+  created_at: string;
+}
+
+export interface RecapMonth {
+  /** 0 = January */
+  month: number;
+  images: string[];
+}
+
+/** Posts store either one image URL or a JSON array of URLs. */
+export function parsePostImages(imageUrl: string | null | undefined): string[] {
+  if (!imageUrl) return [];
+  if (!imageUrl.startsWith('[')) return [imageUrl];
+  try {
+    const parsed: unknown = JSON.parse(imageUrl);
+    return Array.isArray(parsed) ? parsed.filter((url): url is string => typeof url === 'string' && url !== '') : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Groups posted images by month (UTC, like get_yearly_recap), skipping months without images.
+ * Only authors in visibleUserIds are used, so private accounts stay out of the recap.
+ */
+export function groupImagesByMonth(rows: RecapImageRow[], visibleUserIds: Set<string>): RecapMonth[] {
+  const months = new Map<number, string[]>();
+  for (const row of rows) {
+    if (!visibleUserIds.has(row.user_id)) continue;
+    const images = parsePostImages(row.image_url);
+    if (!images.length) continue;
+    const month = new Date(row.created_at).getUTCMonth();
+    months.set(month, [...(months.get(month) ?? []), ...images]);
+  }
+  return [...months].sort(([a], [b]) => a - b).map(([month, images]) => ({ month, images }));
+}
+
+/** Picks up to `count` items spread evenly over the list, so the whole month is represented. */
+export function pickSpread<T>(items: T[], count: number): T[] {
+  if (items.length <= count) return items;
+  return Array.from({ length: count }, (_, i) => items[Math.floor((i * items.length) / count)]);
+}
