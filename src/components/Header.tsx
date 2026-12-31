@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { LogOut, User, Home, HelpCircle, Shield, Code, FolderOpen, Inbox, Bookmark, Menu, Trophy } from 'lucide-react';
+import { LogOut, User, Home, HelpCircle, Shield, Code, FolderOpen, Inbox, Bookmark, Menu } from 'lucide-react';
 import { NotificationBell } from './NotificationBell';
 import { SettingsButton } from './SettingsButton';
 import { ChatPopup } from './ChatPopup';
@@ -31,7 +31,6 @@ export function Header() {
 
   const mobileLinks: { to: string; label: string; icon: typeof Home }[] = [
     { to: '/', label: 'HOME', icon: Home },
-    { to: '/recap', label: 'RECAP', icon: Trophy },
     ...(user
       ? [
           { to: `/user/${user.id}`, label: 'PROFILE', icon: User },
@@ -136,13 +135,6 @@ export function Header() {
             <Link to="/" className="flex items-center gap-2">
               <Home className="h-4 w-4" />
               <span className="hidden md:inline mc-text text-sm">HOME</span>
-            </Link>
-          </Button>
-
-          <Button variant="ghost" size="sm" asChild className="mc-slot hover:mc-slot-active px-3 h-8 text-foreground" onClick={() => playClick()}>
-            <Link to="/recap" className="flex items-center gap-2">
-              <Trophy className="h-4 w-4" />
-              <span className="hidden md:inline mc-text text-sm">RECAP</span>
             </Link>
           </Button>
 

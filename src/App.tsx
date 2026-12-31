@@ -23,6 +23,7 @@ import CollabPost from "./pages/CollabPost";
 import SavedPosts from "./pages/SavedPosts";
 import YearlyRecap from "./pages/YearlyRecap";
 import { AnniversaryCelebration } from '@/components/AnniversaryCelebration';
+import { RecapIntro } from '@/components/RecapIntro';
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <AnniversaryCelebration />
+          <RecapIntro />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/login" element={<Login />} />

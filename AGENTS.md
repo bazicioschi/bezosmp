@@ -20,3 +20,4 @@
 - Enforce exclusive collectible recipients in database constraints and revoke badges through a founder-only atomic RPC that also removes matching legacy verification, preventing fallback resurrection.
 - Username sign-in ignores surrounding whitespace and capitalization, escapes search wildcards, and rejects ambiguous matches; missing usernames are expected lookup results, not function failures.
 - Store post attachments in the public `post-files` bucket (5 GB limit, any file type) through single-request uploads (the same path as post videos) into the author's own folder; render only files under the author's folder and warn before installers or programs.
+- Play the yearly recap animation from the app root once per visit, every year from December 29 to January 30 (getRecapSeasonYear); there is no recap button, and the full recap page stays reachable from the animation.

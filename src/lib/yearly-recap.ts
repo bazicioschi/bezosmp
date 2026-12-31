@@ -84,3 +84,15 @@ export function normalizeRecapYear(value: string | null, fallback: number) {
   const year = Number(value);
   return Number.isInteger(year) && year >= 2000 && year <= 3000 ? year : fallback;
 }
+
+/**
+ * The recap season runs every year from December 29 to January 30 (local time), with no yearly edits.
+ * Returns the year being recapped (the year that is ending or just ended), or null outside the season.
+ */
+export function getRecapSeasonYear(now: Date = new Date()): number | null {
+  const month = now.getMonth();
+  const day = now.getDate();
+  if (month === 11 && day >= 29) return now.getFullYear();
+  if (month === 0 && day <= 30) return now.getFullYear() - 1;
+  return null;
+}

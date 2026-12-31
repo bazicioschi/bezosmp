@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { VerifiedBadge } from '@/components/VerifiedBadge';
 import {
+  getRecapSeasonYear,
   getRecapYears,
   normalizeRecapYear,
   rankMostActiveUsers,
@@ -45,7 +46,8 @@ export default function YearlyRecap() {
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const currentYear = new Date().getFullYear();
-  const selectedYear = normalizeRecapYear(searchParams.get('year'), currentYear);
+  // In January the recap is about the year that just ended.
+  const selectedYear = normalizeRecapYear(searchParams.get('year'), getRecapSeasonYear() ?? currentYear);
   const rawPage = Number(searchParams.get('page'));
   const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1;
 

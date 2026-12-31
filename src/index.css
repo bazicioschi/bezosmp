@@ -2212,3 +2212,36 @@ html.mint-mode body {
 .anniversary-confetti i:nth-child(22) { left: 86%; animation-delay: -9s; animation-duration: 11s; }
 .anniversary-confetti i:nth-child(23) { left: 90%; animation-delay: -10s; animation-duration: 12s; }
 .anniversary-confetti i:nth-child(24) { left: 94%; animation-delay: -11s; animation-duration: 13s; }
+
+/* Yearly recap animation (Dec 29 – Jan 30), shared by every theme through the party tokens. */
+.recap-intro { position: fixed; inset: 0; z-index: 1100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 16px 40px; overflow: hidden; cursor: pointer; color: hsl(0 0% 100%); background: radial-gradient(circle at 50% 35%, hsl(var(--party-gold) / 0.22), transparent 60%), hsl(var(--party-ink) / 0.96); animation: recap-fade-in 0.4s ease-out both; }
+.recap-slide { position: relative; z-index: 1; width: 100%; max-width: 28rem; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; animation: recap-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.recap-icon { width: 40px; height: 40px; color: hsl(var(--party-gold)); margin: 0 auto 4px; animation: recap-bob 2.4s ease-in-out infinite; }
+.recap-kicker { font-size: 1.1rem; letter-spacing: 0.12em; color: hsl(var(--party-blue)); }
+.recap-big { font-size: clamp(3.5rem, 18vw, 7rem); line-height: 1; color: hsl(var(--party-gold)); text-shadow: 4px 4px 0 hsl(var(--party-red)); }
+.recap-mid { font-size: clamp(2.5rem, 12vw, 4.5rem); line-height: 1; color: hsl(var(--party-gold)); text-shadow: 3px 3px 0 hsl(var(--party-red)); }
+.recap-title { font-size: clamp(1.5rem, 6vw, 2.25rem); line-height: 1.1; }
+.recap-sub { font-size: 0.95rem; opacity: 0.8; }
+.recap-pair { display: flex; justify-content: center; gap: clamp(24px, 10vw, 64px); margin-top: 8px; }
+.recap-avatar { width: 96px; height: 96px; border: 4px solid hsl(var(--party-gold)); box-shadow: 0 0 0 4px hsl(var(--party-red)); margin: 8px 0; }
+.recap-card { width: 100%; padding: 16px; border: 2px solid hsl(var(--party-gold) / 0.6); background: hsl(0 0% 100% / 0.06); border-radius: 8px; }
+.recap-quote { margin: 8px 0; font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.recap-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+.recap-btn { min-height: 44px; padding: 0 20px; font-size: 1.1rem; border: 2px solid hsl(0 0% 100% / 0.5); background: transparent; color: inherit; border-radius: 6px; cursor: pointer; }
+.recap-btn-primary { background: hsl(var(--party-gold)); border-color: hsl(var(--party-gold)); color: hsl(var(--party-ink)); }
+.recap-btn:focus-visible, .recap-skip:focus-visible { outline: 3px solid hsl(var(--party-blue)); outline-offset: 2px; }
+.recap-skip { position: absolute; top: 12px; right: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; font-size: 1rem; color: inherit; background: hsl(0 0% 100% / 0.1); border: 1px solid hsl(0 0% 100% / 0.3); border-radius: 6px; cursor: pointer; }
+.recap-dots { position: absolute; bottom: 20px; left: 0; right: 0; z-index: 1; display: flex; justify-content: center; gap: 8px; }
+.recap-dot { width: 8px; height: 8px; border-radius: 9999px; background: hsl(0 0% 100% / 0.3); transition: width 0.3s, background 0.3s; }
+.recap-dot-active { width: 24px; background: hsl(var(--party-gold)); }
+.recap-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.recap-confetti i { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; animation-name: recap-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+.recap-confetti-0 { background: hsl(var(--party-gold)); }
+.recap-confetti-1 { background: hsl(var(--party-red)); }
+.recap-confetti-2 { background: hsl(var(--party-green)); }
+.recap-confetti-3 { background: hsl(var(--party-blue)); }
+@keyframes recap-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes recap-pop { from { opacity: 0; transform: scale(0.85) translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes recap-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes recap-fall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(110vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .recap-intro, .recap-slide, .recap-icon { animation: none; } }
