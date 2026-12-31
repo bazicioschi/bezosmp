@@ -764,6 +764,14 @@ export type Database = {
         Args: { target_user_id: string }
         Returns: string
       }
+      get_yearly_recap: {
+        Args: {
+          recap_page?: number
+          recap_page_size?: number
+          recap_year: number
+        }
+        Returns: Json
+      }
       has_restriction: {
         Args: { _type: string; _user_id: string }
         Returns: boolean

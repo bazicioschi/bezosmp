@@ -12,3 +12,5 @@
 - [ ] Add owner-only post pinning and pinned-first profile ordering; test pin/unpin persistence.
 - [x] Make public profiles and profile customization fit phone screens without overlapping; verified signed-in at 320, 375, 430 and 1280px.
 - [x] Make bezo classic the only theme, remove alternate/custom theme controls, and verify old saved preferences reset.
+
+- [ ] Add automatic yearly recap with all posts, top members, most-liked posts, and best-user selection.

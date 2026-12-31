@@ -78,6 +78,13 @@
       "when": 1797966508788,
       "tag": "0010_add_optional_post_tags",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798741053877,
+      "tag": "0011_add_automatic_yearly_recap",
+      "breakpoints": true
     }
   ]
 }

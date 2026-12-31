@@ -21,6 +21,7 @@ import BezoFiles from "./pages/BezoFiles";
 import Inbox from "./pages/Inbox";
 import CollabPost from "./pages/CollabPost";
 import SavedPosts from "./pages/SavedPosts";
+import YearlyRecap from "./pages/YearlyRecap";
 import { AnniversaryCelebration } from '@/components/AnniversaryCelebration';
 
 const queryClient = new QueryClient();
@@ -50,6 +51,7 @@ const App = () => (
             <Route path="/inbox" element={<Inbox />} />
             <Route path="/collab/:inviteId" element={<CollabPost />} />
             <Route path="/saved" element={<SavedPosts />} />
+            <Route path="/recap" element={<YearlyRecap />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
